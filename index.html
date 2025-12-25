@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natal 2026 - Selamat Hari Natal!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #FFFFFF);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .snow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .snowflake {
+            position: absolute;
+            color: #FFF;
+            font-size: 20px;
+            animation: fall 10s linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #FF0000;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .tree {
+            font-size: 4em;
+            color: #228B22;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+        #countdown {
+            font-size: 2em;
+            color: #FF4500;
+            margin: 20px 0;
+        }
+        audio {
+            margin-top: 20px;
+        }
+        .send-buttons button {
+            margin: 10px;
+            padding: 12px 18px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4d4d;
+            color: white;
+        }
+        footer {
+            margin-top: 50px;
+            font-size: 0.8em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow">
+        <div class="snowflake" style="left: 10%; animation-delay: 0s;">❄</div>
+        <div class="snowflake" style="left: 20%; animation-delay: 1s;">❄</div>
+        <div class="snowflake" style="left: 30%; animation-delay: 2s;">❄</div>
+        <div class="snowflake" style="left: 40%; animation-delay: 3s;">❄</div>
+        <div class="snowflake" style="left: 50%; animation-delay: 4s;">❄</div>
+        <div class="snowflake" style="left: 60%; animation-delay: 5s;">❄</div>
+        <div class="snowflake" style="left: 70%; animation-delay: 6s;">❄</div>
+        <div class="snowflake" style="left: 80%; animation-delay: 7s;">❄</div>
+        <div class="snowflake" style="left: 90%; -delay: 8s;">❄</div>
+    </div>
+
+    <div class="container">
+        <h1>Selamat Hari Natal 2026!</h1>
+        <p>Semoga tahun ini penuh dengan kegembiraan, cinta, dan kebahagiaan. Mari kita rayakan bersama!</p>
+        
+        <div class="tree">🎄</div>
+        <div id="countdown">Menghitung mundur ke Natal 2026...</div>
+
+        <p>Klik tombol di bawah untuk memutar musik Natal:</p>
+        <audio controls>
+            <source src="path/to/your/christmas.mp3" type="audio/mpeg">
+        </audio>
+
+        <h2>Kirim Ucapan Natal</h2>
+        <p>Aktif otomatis pada 24 Desember 2025 (teks saja, bukan foto/video)</p>
+
+        <div class="send-buttons">
+            <button onclick="kirimWhatsApp()">WhatsApp</button>
+            <button onclick="kirimYouTube()">YouTube</button>
+            <button onclick="kirimFacebook()">Facebook</button>
+            <button onclick="kirimInstagram()">Instagram</button>
+            <button onclick="kirimTikTok()">TikTok</button>
+        </div>
+
+    </div>
+
+    <footer>
+        Dibuat dengan cinta untuk Natal 2025. © 2025.
+    </footer>
+
+    <script>
+        // Countdown
+        function updateCountdown() {
+            const now = new Date();
+            const christmas = new Date('December 25, 2026 00:00:00');
+            const diff = christmas - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').innerHTML =
+                    `Waktu menuju Natal 2026: ${days} hari, ${hours} jam, ${minutes} menit, ${seconds} detik`;
+            } else {
+                document.getElementById('countdown').innerHTML = 'Selamat Hari Natal 2026!';
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ---- SISTEM KIRIM UCAPAN ----
+        const ucapan = encodeURIComponent("Selamat Hari Natal 2026! 🎄❤️ Damai dan sukacita menyertaimu.");
+
+        function tanggalAktif() {
+            const today = new Date();
+            return today.getFullYear() === 2025 && today.getMonth() === 11 && today.getDate() === 24;
+        }
+
+        function cekTanggal() {
+            if (!tanggalAktif()) {
+                alert("Fitur ini hanya aktif pada tanggal 24 Desember 2026.");
+                return false;
+            }
+            return true;
+        }
+
+        function kirimWhatsApp() {
+            if (!cekTanggal()) return;
+            window.open("https://wa.me/?text=" + ucapan, "_blank");
+        }
+
+        function kirimYouTube() {
+            if (!cekTanggal()) return;
+            alert("YouTube tidak mendukung kirim otomatis.\nSaya akan membuka halaman komentar.");
+            window.open("https://m.youtube.com", "_blank");
+        }
+
+        function kirimFacebook() {
+            if (!cekTanggal()) return;
+            window.open("https://m.facebook.com/composer/creation/?message=" + ucapan, "_blank");
+        }
+
+        function kirimInstagram() {
+            if (!cekTanggal()) return;
+            alert("Instagram tidak mendukung kirim otomatis.\nSaya akan membuka DM.");
+            window.open("https://www.instagram.com/direct/inbox/", "_blank");
+        }
+
+        function kirimTikTok() {
+            if (!cekTanggal()) return;
+            alert("TikTok tidak mendukung isi otomatis.\nSaya buka DM TikTok.");
+            window.open("https://www.tiktok.com/messages", "_blank");
+        }
+    </script>
+
+</body>
+  </html>
